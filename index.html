@@ -158,7 +158,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .skill-badge {
@@ -169,63 +169,6 @@
             font-size: 0.7rem;
             font-weight: 600;
             border: 1px solid rgba(192, 192, 192, 0.18);
-        }
-
-        .activities-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .activity-box {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            text-align: left;
-        }
-
-        .activity-img {
-            width: 54px;
-            height: 54px;
-            border-radius: 12px;
-            object-fit: cover;
-            background: #141414;
-            flex-shrink: 0;
-        }
-
-        .activity-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .activity-header {
-            font-size: 0.65rem;
-            color: #d4af37;
-            text-transform: uppercase;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-        .activity-name {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #fff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .activity-details {
-            font-size: 0.78rem;
-            color: #a6a6a6;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .social-links {
@@ -328,23 +271,12 @@
 
             <h1 id="username">Yükleniyor...</h1>
             <div id="custom-status" class="custom-status"></div>
-            <div class="badge">OWNER</div>
+            <div class="badge">DEVELOPER</div>
 
             <div class="skills-container">
                 <span class="skill-badge">GAMING</span>
-                <span class="skill-badge">LANYARD</span>
-                <span class="skill-badge">POYRAZ</span>
-            </div>
-
-            <div class="activities-wrapper" id="activities-wrapper">
-                <div class="activity-box">
-                    <img src="sys_logo.png?v=2" alt="Status" class="activity-img">
-                    <div class="activity-info">
-                        <div class="activity-header">Discord Durumu</div>
-                        <div class="activity-name" id="status-text">Kontrol ediliyor...</div>
-                        <div class="activity-details" id="activity-detail">Lanyard bağlantısı bekleniyor</div>
-                    </div>
-                </div>
+                <span class="skill-badge">DISCORD</span>
+                <span class="skill-badge">PROFILE</span>
             </div>
 
             <div class="social-links">
@@ -381,13 +313,11 @@
             }
         });
 
-        // Yerel ziyaret sayacı
         const viewEl = document.getElementById("view-count");
         const views = Number(localStorage.getItem("profile_views") || "0") + 1;
         localStorage.setItem("profile_views", String(views));
         if (viewEl) viewEl.textContent = String(views);
 
-        // Ses kontrolü
         const music = document.getElementById("bg-music");
         const slider = document.getElementById("vol-slider");
         const volIcon = document.getElementById("vol-icon");
@@ -421,7 +351,6 @@
             });
         }
 
-        // Lanyard üzerinden Discord verilerini çek
         async function fetchDiscordProfile() {
             try {
                 const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
@@ -452,24 +381,9 @@
                 }
 
                 const customStatusEl = document.getElementById("custom-status");
-                const statusTextEl = document.getElementById("status-text");
-                const detailEl = document.getElementById("activity-detail");
-
                 const customAct = (d.activities || []).find(a => a.type === 4);
                 if (customStatusEl) {
                     customStatusEl.textContent = customAct && customAct.state ? customAct.state : "";
-                }
-
-                const mainAct = (d.activities || []).find(a => a.type !== 4);
-                if (mainAct) {
-                    if (statusTextEl) statusTextEl.textContent = mainAct.name;
-                    if (detailEl) detailEl.textContent = mainAct.details || mainAct.state || "Aktif";
-                } else if (d.listening_to_spotify && d.spotify) {
-                    if (statusTextEl) statusTextEl.textContent = `Spotify: ${d.spotify.song}`;
-                    if (detailEl) detailEl.textContent = d.spotify.artist;
-                } else {
-                    if (statusTextEl) statusTextEl.textContent = d.discord_status === "offline" ? "Çevrimdışı" : "Çevrimiçi";
-                    if (detailEl) detailEl.textContent = "Şu an aktif etkinlik yok";
                 }
             } catch (err) {
                 console.error(err);
