@@ -40,13 +40,48 @@
       width: 112px;
       height: 112px;
       margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .avatar-wrap img {
+    .avatar-wrap img.avatar-main {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Kendi Discord dekorasyon PNG/WebP dosyanı kullanmak istersen bunu açabilirsin */
+    .avatar-decoration-img {
+      position: absolute;
+      width: 134%;
+      height: 134%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 3;
+      display: none; /* Hazır decoration.png yükleyince none yerine block yap */
+    }
+
+    /* Yan kanat SVG efekti */
+    .wings-svg {
+      position: absolute;
+      width: 176px;
+      height: 112px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -48%);
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
+      animation: wingFloat 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFloat {
+      0% { transform: translate(-50%, -48%) scale(0.98); }
+      100% { transform: translate(-50%, -51%) scale(1.03); }
     }
 
     .status-dot {
@@ -58,6 +93,7 @@
       border-radius: 50%;
       background: #e11d48;
       border: 3px solid #0e0e11;
+      z-index: 4;
     }
 
     h1 {
@@ -171,7 +207,16 @@
 <body>
   <main class="card">
     <div class="avatar-wrap">
-      <img id="avatarImg" src="avatar.png" alt="Avatar" onerror="this.style.background='#18181b'" />
+      <!-- Sol ve sağ kanat efekti -->
+      <svg class="wings-svg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sol kanat -->
+        <path d="M52 54 C32 32, 14 28, 4 36 C14 44, 18 52, 10 58 C20 62, 24 68, 16 74 C30 76, 44 68, 54 60 Z" fill="rgba(228,228,231,0.22)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        <!-- Sağ kanat -->
+        <path d="M128 54 C148 32, 166 28, 176 36 C166 44, 162 52, 170 58 C160 62, 156 68, 164 74 C150 76, 136 68, 126 60 Z" fill="rgba(228,228,231,0.22)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+      </svg>
+
+      <img id="avatarImg" class="avatar-main" src="avatar.png" alt="Avatar" onerror="this.style.background='#18181b'" />
+      <img id="decorationImg" class="avatar-decoration-img" src="decoration.png" alt="Decoration" />
       <span class="status-dot"></span>
     </div>
 
