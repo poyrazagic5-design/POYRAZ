@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEANDRO | DEVELOPER</title>
+  <title>LEANDRO</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -17,151 +17,22 @@
       min-height: 100vh;
       font-family: 'Poppins', sans-serif;
       color: #fff;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(180, 180, 180, 0.06), transparent 45%),
-        linear-gradient(135deg, #070709 0%, #121216 55%, #09090b 100%);
+      background: #070709;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow-x: hidden;
-      position: relative;
-      padding: 46px 14px 90px;
-    }
-
-    /* Üstteki yanıp sönen Noel ışıkları */
-    .xmas-lights {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 36px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      pointer-events: none;
-      z-index: 10;
-      border-top: 2px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .bulb {
-      width: 11px;
-      height: 18px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      margin-top: 4px;
-      position: relative;
-      animation: glow 1.6s infinite alternate;
-    }
-
-    .bulb::before {
-      content: '';
-      position: absolute;
-      top: -5px;
-      left: 2px;
-      width: 7px;
-      height: 5px;
-      background: #27272a;
-      border-radius: 2px;
-    }
-
-    .bulb.red { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation-delay: 0s; }
-    .bulb.green { background: #22c55e; box-shadow: 0 0 14px #22c55e; animation-delay: 0.4s; }
-    .bulb.gold { background: #facc15; box-shadow: 0 0 14px #facc15; animation-delay: 0.8s; }
-    .bulb.blue { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.2s; }
-
-    @keyframes glow {
-      0% { opacity: 0.35; transform: scale(0.95); }
-      100% { opacity: 1; transform: scale(1.06); }
-    }
-
-    /* Yağan kar taneleri */
-    .snow-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -30px;
-      color: rgba(255, 255, 255, 0.75);
-      user-select: none;
-      animation: snowfall linear infinite;
-    }
-
-    @keyframes snowfall {
-      0% { transform: translateY(-30px) rotate(0deg); }
-      100% { transform: translateY(105vh) rotate(360deg); }
-    }
-
-    /* Alt kısımdaki equalizer deseni */
-    .eq-bg {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 76px;
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      padding: 0 6px;
-      pointer-events: none;
-      opacity: 0.25;
-      z-index: 0;
-    }
-
-    .eq-bar {
-      flex: 1;
-      background: linear-gradient(to top, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.05));
-      border-radius: 3px 3px 0 0;
-      height: var(--h, 35%);
+      padding: 24px 14px;
     }
 
     .card {
-      position: relative;
-      z-index: 2;
       width: 100%;
       max-width: 390px;
-      background: rgba(14, 14, 17, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(14, 14, 17, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 26px;
       padding: 32px 22px 24px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
       text-align: center;
-    }
-
-    /* Kart üst köşe yılbaşı süsü (çam + kırmızı top) */
-    .corner-ornament {
-      position: absolute;
-      top: -12px;
-      right: 18px;
-      width: 58px;
-      height: 68px;
-      pointer-events: none;
-      transform-origin: top center;
-      animation: swing 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes swing {
-      0% { transform: rotate(-5deg); }
-      100% { transform: rotate(5deg); }
-    }
-
-    /* Kart sol üst köşe kar birikintisi efekti */
-    .snow-cap {
-      position: absolute;
-      top: -2px;
-      left: 22px;
-      width: 95px;
-      height: 10px;
-      background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.2));
-      border-radius: 999px;
-      filter: blur(1px);
-      opacity: 0.75;
-      pointer-events: none;
     }
 
     .avatar-wrap {
@@ -176,7 +47,6 @@
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.18);
     }
 
     .status-dot {
@@ -210,16 +80,16 @@
       margin-bottom: 16px;
     }
 
-    .skills-grid {
+    .tags {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .skill-pill {
-      padding: 6px 11px;
+    .tag {
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 10px;
       font-weight: 600;
@@ -229,38 +99,27 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .inactive-box {
-      width: 100%;
-      padding: 16px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: #71717a;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
     .links-box {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding: 14px;
-      border-radius: 14px;
+      padding: 18px 14px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .links-box a {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #e4e4e7;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       text-decoration: none;
       font-size: 18px;
     }
@@ -310,63 +169,32 @@
   </style>
 </head>
 <body>
-  <!-- Üst Noel Işıkları -->
-  <div class="xmas-lights" id="xmasLights"></div>
-
-  <!-- Yağan Kar Taneleri -->
-  <div class="snow-container" id="snowContainer"></div>
-
-  <!-- Alt Equalizer -->
-  <div class="eq-bg" id="eqBg"></div>
-
   <main class="card">
-    <div class="snow-cap"></div>
-
-    <!-- Sağ Üst Köşe Yılbaşı Süs Topu ve Çam Dalı -->
-    <svg class="corner-ornament" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 12 C25 6, 40 6, 52 14" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
-      <path d="M18 16 C28 11, 38 11, 46 18" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
-      <line x1="32" y1="10" x2="32" y2="28" stroke="#facc15" stroke-width="1.8"/>
-      <rect x="28" y="26" width="8" height="5" rx="1.5" fill="#facc15"/>
-      <circle cx="32" cy="44" r="14" fill="#dc2626"/>
-      <circle cx="27" cy="39" r="3.5" fill="#fca5a5" opacity="0.65"/>
-    </svg>
-
     <div class="avatar-wrap">
       <img id="avatarImg" src="avatar.png" alt="Avatar" onerror="this.style.background='#18181b'" />
       <span class="status-dot"></span>
     </div>
 
-    <h1 id="profileName">LEANDRO</h1>
+    <h1>LEANDRO</h1>
     <div class="badge">DEVELOPER</div>
 
-    <div class="skills-grid">
-      <span class="skill-pill">HTML</span>
-      <span class="skill-pill">CSS</span>
-      <span class="skill-pill">REACT</span>
-      <span class="skill-pill">JAVASCRIPT</span>
-      <span class="skill-pill">NODE.JS</span>
-      <span class="skill-pill">PYTHON</span>
-      <span class="skill-pill">C++</span>
-      <span class="skill-pill">C#</span>
+    <div class="tags">
+      <span class="tag">GAMING</span>
+      <span class="tag">DISCORD</span>
+      <span class="tag">PROFILE</span>
     </div>
 
-    <div class="inactive-box">Inactive</div>
-
     <div class="links-box">
-      <a href="https://github.com/poyrazagic5-design" target="_blank" rel="noreferrer" aria-label="GitHub">
-        <i class="fab fa-github"></i>
-      </a>
       <a href="https://discord.com" target="_blank" rel="noreferrer" aria-label="Discord">
         <i class="fab fa-discord"></i>
       </a>
-      <a href="https://poyrazagic5-design.github.io/POYRAZ/" target="_blank" rel="noreferrer" aria-label="Profil">
-        <i class="fas fa-code"></i>
+      <a href="https://github.com/poyrazagic5-design" target="_blank" rel="noreferrer" aria-label="GitHub">
+        <i class="fab fa-github"></i>
       </a>
     </div>
 
     <div class="bottom-bar">
-      <div class="views"><i class="far fa-eye"></i> <span id="viewCount">11</span></div>
+      <div class="views"><i class="far fa-eye"></i> <span id="viewCount">13</span></div>
       <div class="audio-ctrl">
         <button type="button" id="muteBtn" aria-label="Ses"><i class="fas fa-volume-mute"></i></button>
         <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.5" />
@@ -377,15 +205,30 @@
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 
   <script>
-    // Üst Noel ampulleri
-    const lightsContainer = document.getElementById('xmasLights');
-    const colors = ['red', 'green', 'gold', 'blue'];
-    const bulbCount = Math.floor(window.innerWidth / 42);
-    for (let i = 0; i < Math.max(12, bulbCount); i++) {
-      const bulb = document.createElement('div');
-      bulb.className = 'bulb ' + colors[i % colors.length];
-      lightsContainer.appendChild(bulb);
-    }
+    const audio = document.getElementById('bgMusic');
+    const muteBtn = document.getElementById('muteBtn');
+    const volSlider = document.getElementById('volSlider');
+    audio.volume = 0.5;
+    audio.muted = true;
 
-    // Kar taneleri
-    const snowContainer =
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      if (!audio.muted) {
+        audio.play().catch(() => {});
+        muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+      } else {
+        muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      }
+    });
+
+    volSlider.addEventListener('input', (e) => {
+      audio.volume = parseFloat(e.target.value);
+      if (audio.volume > 0 && audio.muted) {
+        audio.muted = false;
+        audio.play().catch(() => {});
+        muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
